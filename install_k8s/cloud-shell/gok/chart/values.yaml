@@ -1,0 +1,21 @@
+replicaCount: 1
+
+image:
+  repository: registry.gokcloud.com/cloudshell
+  tag: latest
+  pullPolicy: Always
+
+service:
+  type: ClusterIP
+  port: 8080
+
+ingress:
+  enabled: true
+  host: cloudshell.gokcloud.com
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /$1
+resources: {}
+
+env:
+  OAUTH_ISSUER: "https://keycloak.gokcloud.com/realms/GokDevelopers"
+  OAUTH_CLIENT_ID: "gok-developers-client"
